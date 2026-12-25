@@ -19,14 +19,18 @@
   const btn = document.createElement('button');
   btn.type = 'button'; btn.textContent = 'Play video'; btn.hidden = true;
   btn.style.cssText = 'position:absolute;right:1rem;bottom:8rem;z-index:5;padding:.5rem 1rem;border:1px solid #F5A623;border-radius:999px;background:#0C0F14;color:#F3F4F1;font-size:.85rem';
-  document.querySelector('.hero').appendChild(btn);
+  document.querySelector('.hero')?.appendChild(btn);
   btn.onclick = () => { vids.forEach(v => { v.style.animationPlayState = 'running'; v.play().catch(() => {}); }); btn.hidden = true; };
   setTimeout(() => { if (vids.some(v => v.paused)) btn.hidden = false; }, 1500);
   const intro = document.getElementById('intro');
   const close = () => { intro.classList.add('out'); setTimeout(() => intro.remove(), 600); };
-  if (still) intro.remove(); else { intro.addEventListener('click', close); setTimeout(close, 3500); }
+  let seen = false;
+  try { seen = !!sessionStorage.getItem('intro'); sessionStorage.setItem('intro', '1'); } catch (e) {}
+  if (intro) { if (still || seen) intro.remove(); else { intro.addEventListener('click', close); setTimeout(close, 3500); } }
 
-  const c = document.getElementById('wave'), x = c.getContext('2d');
+  const c = document.getElementById('wave');
+  if (!c) return;
+  const x = c.getContext('2d');
   const draw = ms => {
     const w = c.width = c.clientWidth, h = c.height = c.clientHeight;
     ['#3FBFAE', '#F5A623'].forEach((col, k) => {

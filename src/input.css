@@ -133,3 +133,6 @@
     .hero-video video { animation: none; }
     .carrot-stage canvas, .carrot-stage .ring { animation: none; }
   }
+
+  .nav-link[aria-current="page"] { color: #F5A623; }
+  .nav-link[aria-current="page"]::after { width: 100%; }
